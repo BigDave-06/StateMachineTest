@@ -8,7 +8,7 @@ namespace StateMachineTest.scripts
     {
 
 
-        public E_Gamestates Update(Game1 game)
+        public E_Gamestates Update(Game1 game) //Input checks
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {

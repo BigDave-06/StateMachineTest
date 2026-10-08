@@ -14,7 +14,7 @@ namespace StateMachineTest.scripts
             screenWH = dimensions;
         }
 
-        public E_Gamestates Update(Game1 game)
+        public E_Gamestates Update(Game1 game) //collision detection if statements
         {
             if (Mouse.GetState().X >= 0 && 
                 Mouse.GetState().X <= screenWH.X - 1 && 

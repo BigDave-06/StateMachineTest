@@ -15,7 +15,7 @@ namespace StateMachineTest.scripts
             timeLimit = 5.0f;
         }
 
-        public E_Gamestates Update(double deltatime)
+        public E_Gamestates Update(double deltatime) //sets time limit for length of gameover screen
         {
             totalTime += deltatime;
 
