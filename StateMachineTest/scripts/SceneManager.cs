@@ -20,7 +20,7 @@ namespace StateMachineTest.scripts
         private PlayGame play;
         private GameOver gameover;
 
-        public SceneManager(Vector2)
+        public SceneManager(Vector2 screenDimensions)
         {
             e_scene = E_Gamestates.menu;
 
