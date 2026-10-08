@@ -1,0 +1,35 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+
+namespace StateMachineTest.scripts
+{
+    internal class Player : Creature
+    {
+        private int currentLives;
+        private int initLives;
+        private int score;
+
+        public Player(Vector2 position, int lives) : base(position)
+        {
+            currentLives = lives;
+            initLives = currentLives;
+            score = 0;
+        }
+
+        public int GetLives()
+        {
+            return currentLives;
+        }
+
+        public void ReduceLives()
+        {
+            currentLives -= 1;
+        }
+
+        public void ResetLives()
+        {
+            currentLives = initLives;
+        }
+    }
+}
