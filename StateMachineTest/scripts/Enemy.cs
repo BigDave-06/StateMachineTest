@@ -14,13 +14,38 @@ namespace StateMachineTest.scripts
             
         }
 
-        public void Chase()
+        public void Chase(Player player)
         {
+            Vector2 playerPos = player.GetCurrentPos();
 
+            if (playerPos.X > currentPos.X)
+            {
+                Right();
+            }
+            else if (playerPos.X < currentPos.X)
+            {
+                Left();
+            }
+
+            if (playerPos.Y > currentPos.Y)
+            {
+                Down();
+            }
+            else if (playerPos.Y < currentPos.Y)
+            {
+                Up();
+            }
         }
 
-        public bool Caught()
+        public bool Caught(Player player)
         {
+            Vector2 playerPos = player.GetCurrentPos();
+
+            if (playerPos == currentPos)
+            {
+                return true;
+            }
+            
             return false;
         }
     }
