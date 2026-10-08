@@ -1,12 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 
 namespace StateMachineTest.scripts
 {
     internal class GameOver
     {
+        private double timeLimit;
+        private double totalTime;
+
+        public GameOver()
+        {
+            totalTime = 0.0f;
+            timeLimit = 5.0f;
+        }
+
+        public E_Gamestates Update(double deltatime)
+        {
+            totalTime += deltatime;
+
+            if (totalTime >= timeLimit)
+            {
+                totalTime = 0.0f;
+
+                return E_Gamestates.menu;
+            }
+
+            else
+            {
+                return E_Gamestates.gameover;
+            }
+        }
+
+        public void Draw(GraphicsDevice graphics)
+        {
+            graphics.Clear(Color.Chocolate);
+        }
     }
 }
