@@ -16,11 +16,19 @@ namespace StateMachineTest.scripts
 
         public E_Gamestates Update(Game1 game)
         {
-            if (Mouse.GetState().LeftButton == ButtonState.Pressed)
+            if (Mouse.GetState().X >= 0 && 
+                Mouse.GetState().X <= screenWH.X - 1 && 
+                Mouse.GetState().Y >= 0 && 
+                Mouse.GetState().Y <= screenWH.Y - 1 &&
+                Mouse.GetState().LeftButton == ButtonState.Pressed)
             {
                 return E_Gamestates.play;
             }
-            else if (Mouse.GetState().RightButton == ButtonState.Pressed)
+            else if (Mouse.GetState().X >= 0 &&
+                Mouse.GetState().X <= screenWH.X - 1 &&
+                Mouse.GetState().Y >= 0 &&
+                Mouse.GetState().Y <= screenWH.Y - 1 &&
+                Mouse.GetState().RightButton == ButtonState.Pressed)
             {
                 game.Exit();
             }
