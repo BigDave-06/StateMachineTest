@@ -42,7 +42,7 @@ namespace StateMachineTest.scripts
 
         private void SwitchState(E_Gamestates state) //method for reading the games current state
         {
-
+            e_scene = state;
         }
 
     }
