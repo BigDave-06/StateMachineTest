@@ -24,7 +24,7 @@ namespace StateMachineTest.scripts
         {
             e_scene = E_Gamestates.menu;
 
-            menu = new Menu();
+            menu = new Menu(screenDimensions);
             play = new PlayGame();
             gameover = new GameOver();
 
