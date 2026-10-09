@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using StateMachineTest.scripts;
@@ -39,6 +40,8 @@ namespace StateMachineTest
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+            _sceneManager.LoadContent(Content);
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -60,7 +63,7 @@ namespace StateMachineTest
 
             // TODO: Add your drawing code here
 
-            _sceneManager.Draw(GraphicsDevice);
+            _sceneManager.Draw(GraphicsDevice, _spriteBatch);
 
             base.Draw(gameTime);
         }
