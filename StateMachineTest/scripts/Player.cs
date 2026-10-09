@@ -31,5 +31,25 @@ namespace StateMachineTest.scripts
         {
             currentLives = initLives;
         }
+
+        public override void Up()
+        {
+            currentPos.Y -= 2;
+        }
+
+        public override void Down()
+        {
+            currentPos.Y += 2;
+        }
+
+        public override void Left()
+        {
+            currentPos.X -= 2;
+        }
+
+        public override void Right()
+        {
+            currentPos.X += 2;
+        }
     }
 }
