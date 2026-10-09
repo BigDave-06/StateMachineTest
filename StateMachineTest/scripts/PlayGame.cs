@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.IO;
+using Microsoft.Xna.Framework.Content;
 
 namespace StateMachineTest.scripts
 {
@@ -35,7 +36,25 @@ namespace StateMachineTest.scripts
                 return E_Gamestates.gameover;
             }
 
-            enemy.Chase(player); //enemy starts chasing player
+            if (Keyboard.GetState().IsKeyDown(Keys.W) || (Keyboard.GetState().IsKeyDown(Keys.Up)))
+            {
+                player.Up();
+            }
+            else if (Keyboard.GetState().IsKeyDown(Keys.D) || (Keyboard.GetState().IsKeyDown(Keys.Down)))
+            {
+                player.Down();
+            }
+
+            if (Keyboard.GetState().IsKeyDown(Keys.A) || (Keyboard.GetState().IsKeyDown(Keys.Left)))
+            {
+                player.Left();
+            }
+            else if (Keyboard.GetState().IsKeyDown(Keys.D) || (Keyboard.GetState().IsKeyDown(Keys.Right)))
+            {
+                player.Right();
+            }
+
+                enemy.Chase(player); //enemy starts chasing player
 
             System.Console.WriteLine("Player position = " + player.GetCurrentPos());
             System.Console.WriteLine("Player lives left = " + player.GetLives());
@@ -63,9 +82,22 @@ namespace StateMachineTest.scripts
             return E_Gamestates.play;
         }
 
-        public void Draw(GraphicsDevice graphics)
+        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch)
         {
             graphics.Clear(Color.Aquamarine);
+
+            spriteBatch.Begin();
+            player.Draw(spriteBatch, new Rectangle(0,0,52,72));
+            enemy.Draw(spriteBatch, new Rectangle(0, 0, 52, 72));
+
+            spriteBatch.End();
         }
+
+        public void LoadContent(ContentManager cm)
+        {
+            player.LoadContent(cm, "Chara6");
+            enemy.LoadContent(cm, "Orc2");
+        }
+            
     }
 }
