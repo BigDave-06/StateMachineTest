@@ -40,7 +40,7 @@ namespace StateMachineTest
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            _sceneManager.LoadContent(Content);
+            _sceneManager.LoadContent(Content, _graphics);
 
             // TODO: use this.Content to load your game content here
         }

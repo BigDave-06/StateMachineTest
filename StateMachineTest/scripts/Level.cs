@@ -40,7 +40,7 @@ namespace StateMachineTest.scripts
             return levelContents.Length;
         }
 
-        private Vector2 GetLevelSize()
+        public Vector2 GetLevelSize()
         {
             return new Vector2(
                 (GetArrayWidth() * wallDim.X), 
@@ -59,14 +59,14 @@ namespace StateMachineTest.scripts
 
         private void BuildNewLevel()
         {
-            levelContents = File.ReadAllLines(@"..\levels\level " +  levelNum + ".txt");
+            levelContents = File.ReadAllLines(@"..\levels\level" + levelNum + ".txt");
             foreach (var line in levelContents)
             {
                 Console.WriteLine(line);
             }
         }
 
-        private void ResetLevels()
+        public void ResetLevels()
         {
             levelNum = 1;
 

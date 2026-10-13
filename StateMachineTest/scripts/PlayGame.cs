@@ -11,17 +11,20 @@ namespace StateMachineTest.scripts
 
         private Enemy enemy;
         private Player player;
+        private Level level;
 
         public PlayGame ()
         {
             player = new Player(new Vector2(200, 200), 3); //player start pos
 
-            System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
+            //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
             System.Console.WriteLine("Player lives left = " + player.GetLives());
 
             enemy = new Enemy(new Vector2(50, 50)); //enemy pos, etc
 
-            System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
+            //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
+
+            level = new Level();
         }
 
         public E_Gamestates Update(Game1 game) //Input checks
@@ -56,9 +59,9 @@ namespace StateMachineTest.scripts
 
                 enemy.Chase(player); //enemy starts chasing player
 
-            System.Console.WriteLine("Player position = " + player.GetCurrentPos());
+            //System.Console.WriteLine("Player position = " + player.GetCurrentPos());
             System.Console.WriteLine("Player lives left = " + player.GetLives());
-            System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
+            //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
             if (enemy.Caught(player)) //if enemy catches player, reduce lives and reset pos
             {
@@ -73,6 +76,7 @@ namespace StateMachineTest.scripts
                 player.ResetPos();
                 player.ResetLives();
                 enemy.ResetPos();
+                level.ResetLevels();
 
                 System.Console.WriteLine("The player is Dead");
 
@@ -86,14 +90,25 @@ namespace StateMachineTest.scripts
         {
             graphics.Clear(Color.Aquamarine);
 
+            level.Draw(spriteBatch);
             player.Draw(spriteBatch, new Rectangle(0,0,52,72));
             enemy.Draw(spriteBatch, new Rectangle(0, 0, 52, 72));
         }
 
-        public void LoadContent(ContentManager cm)
+        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
             player.LoadContent(cm, "Chara6");
             enemy.LoadContent(cm, "Orc2");
+            level.LoadContent(cm, "Wall1");
+
+            graphics.PreferredBackBufferWidth = (int)level.GetLevelSize().X;
+            graphics.PreferredBackBufferHeight = (int)level.GetLevelSize().Y;
+            graphics.ApplyChanges();
+        }
+
+        public Vector2 GetScreenWH()
+        {
+            return level.GetLevelSize();
         }
             
     }

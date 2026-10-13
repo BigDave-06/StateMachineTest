@@ -78,9 +78,9 @@ namespace StateMachineTest.scripts
             e_scene = state;
         }
 
-        public void LoadContent(ContentManager cm)
+        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
-            play.LoadContent(cm);
+            play.LoadContent(cm, graphics);
         }
     }
 }
