@@ -18,13 +18,6 @@ namespace StateMachineTest
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-
-            _graphics.PreferredBackBufferWidth = 1024;
-            _graphics.PreferredBackBufferHeight = 768;
-
-            screenWH = new Vector2(
-                _graphics.PreferredBackBufferWidth, 
-                _graphics.PreferredBackBufferHeight);
         }
 
         protected override void Initialize()

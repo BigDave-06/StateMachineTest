@@ -23,9 +23,7 @@ namespace StateMachineTest.scripts
 
         public SceneManager(Vector2 screenDimensions)
         {
-            e_scene = E_Gamestates.menu;
-
-            menu = new Menu(screenDimensions); //constructs these objects
+            e_scene = E_Gamestates.menu; //constructs these objects
             play = new PlayGame();
             gameover = new GameOver();
 
@@ -81,6 +79,7 @@ namespace StateMachineTest.scripts
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
             play.LoadContent(cm, graphics);
+            menu = new Menu(play.GetScreenWH());
         }
     }
 }
