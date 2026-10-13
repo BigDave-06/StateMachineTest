@@ -34,6 +34,17 @@ namespace StateMachineTest.scripts
                 return E_Gamestates.menu;
             }
 
+            if (Keyboard.GetState().IsKeyDown(Keys.D2) && level.GetLevelNum() < 2)
+            {
+                level.IncreaseLevelNum();
+                level.BuildNewLevel();
+            }
+
+            if (Keyboard.GetState().IsKeyDown(Keys.D1) && level.GetLevelNum() > 1)
+            {
+                level.ResetLevels();
+            }
+
             if (Keyboard.GetState().IsKeyDown(Keys.Q))
             {
                 return E_Gamestates.gameover;
@@ -60,7 +71,7 @@ namespace StateMachineTest.scripts
                 enemy.Chase(player); //enemy starts chasing player
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos());
-            System.Console.WriteLine("Player lives left = " + player.GetLives());
+            //System.Console.WriteLine("Player lives left = " + player.GetLives());
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
             if (enemy.Caught(player)) //if enemy catches player, reduce lives and reset pos

@@ -47,17 +47,17 @@ namespace StateMachineTest.scripts
                 (GetArrayHeight() * wallDim.Y));
         }
 
-        private void IncreaseLevelNum()
+        public void IncreaseLevelNum()
         {
             levelNum++;
         }
 
-        private int GetLevelNum()
+        public int GetLevelNum()
         {
             return levelNum;
         }
 
-        private void BuildNewLevel()
+        public void BuildNewLevel()
         {
             levelContents = File.ReadAllLines(@"..\levels\level" + levelNum + ".txt");
             foreach (var line in levelContents)
