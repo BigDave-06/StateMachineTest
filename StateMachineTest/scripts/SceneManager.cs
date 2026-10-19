@@ -20,6 +20,8 @@ namespace StateMachineTest.scripts
         private Menu menu;
         private PlayGame play;
         private GameOver gameover;
+        private SpriteFont font;
+        private string screenText;
 
         public SceneManager(Vector2 screenDimensions)
         {
@@ -29,7 +31,7 @@ namespace StateMachineTest.scripts
 
         }
 
-        public void Update(Game1 game, GameTime time) 
+        public void Update(Game1 game, GameTime time)
         {
             double deltatime = time.ElapsedGameTime.TotalSeconds;
 
@@ -39,12 +41,15 @@ namespace StateMachineTest.scripts
 
                 case E_Gamestates.menu:
                     SwitchState(menu.Update(game));
+                    SetMessage("This is the Menu screen, Welcome");
                     break;
                 case E_Gamestates.play:
                     SwitchState(play.Update(game));
+                    SetMessage("This is the Gameplay screen, Level: " + play.GetLevelNumber()); //tutorial-6
                     break;
                 case E_Gamestates.gameover:
                     SwitchState(gameover.Update(deltatime));
+                    SetMessage("This is the Game Over screen, You're Dead!");
                     break;
             }
         }
@@ -59,12 +64,15 @@ namespace StateMachineTest.scripts
 
                 case E_Gamestates.menu:
                     menu.Draw(graphics);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.DarkOrange);
                     break;
                 case E_Gamestates.play:
                     play.Draw(graphics, spriteBatch);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.Green);
                     break;
                 case E_Gamestates.gameover:
                     gameover.Draw(graphics);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 384, 0), Color.Black);
                     break;
             }
 
@@ -79,7 +87,13 @@ namespace StateMachineTest.scripts
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
             play.LoadContent(cm, graphics);
+            font = cm.Load<SpriteFont>("MojanglesFont");
             menu = new Menu(play.GetScreenWH());
+        }
+
+        private void SetMessage(string text)
+        {
+            screenText = text;
         }
     }
 }
