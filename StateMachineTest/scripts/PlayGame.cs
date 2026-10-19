@@ -121,6 +121,11 @@ namespace StateMachineTest.scripts
         {
             return level.GetLevelSize();
         }
+
+        public int GetLevelNumber()
+        {
+            return level.GetLevelNum();
+        }
             
     }
 }
