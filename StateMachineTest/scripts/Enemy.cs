@@ -9,7 +9,7 @@ namespace StateMachineTest.scripts
 
 
 
-        public Enemy(Vector2 position) : base(position)
+        public Enemy(Vector2 position, Level level, Rectangle rect, float speed) : base(position, level, rect, speed)
         {
             
         }

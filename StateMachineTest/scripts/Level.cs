@@ -87,5 +87,18 @@ namespace StateMachineTest.scripts
             }
         }
 
+        public bool IsWall(float x, float y)
+        {
+            int arrayX = (int)(x / wallDim.X);
+            int arrayY = (int)(y / wallDim.Y);
+
+            if (levelContents[arrayY][arrayX] == 'W')
+            {
+                return true;
+            }
+
+            return false;
+        }
+
     }
 }

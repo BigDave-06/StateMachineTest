@@ -15,16 +15,17 @@ namespace StateMachineTest.scripts
 
         public PlayGame ()
         {
-            player = new Player(new Vector2(200, 200), 3); //player start pos
+            level = new Level();
+
+            player = new Player(new Vector2(300, 300), 3, level, new Rectangle (0, 0, 52, 72), 2); //player start pos
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
             System.Console.WriteLine("Player lives left = " + player.GetLives());
 
-            enemy = new Enemy(new Vector2(50, 50)); //enemy pos, etc
+            enemy = new Enemy(new Vector2(175, 175), level, new Rectangle(0, 0, 52, 72), 1); //enemy pos, etc
 
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
-            level = new Level();
         }
 
         public E_Gamestates Update(Game1 game) //Input checks

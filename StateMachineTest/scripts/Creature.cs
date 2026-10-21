@@ -10,31 +10,90 @@ namespace StateMachineTest.scripts
         protected Vector2 initPos;
         protected Vector2 currentPos;
         protected Texture2D sprite;
+        protected Level currentLevel;
+        protected Rectangle spriteDim;
+        protected float moveSpeed;
 
-        public Creature(Vector2 position) 
+        public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
         {
             currentPos = position;
             initPos = currentPos;
+            currentLevel = level;
+            spriteDim = rect;
+            moveSpeed = speed;
         }
 
         public virtual void Up()
         {
-            currentPos.Y -= 1;
+            Vector2 newPos = currentPos;
+            newPos.Y -= moveSpeed;
+            float left = newPos.X;
+            float top = newPos.Y;
+            float right = newPos.X + spriteDim.Width - 1;
+
+            if (currentLevel.IsWall(left, top) || currentLevel.IsWall(right, top))
+            {
+
+            }
+            else
+            {
+                currentPos = newPos;
+            }
+            
         }
 
         public virtual void Down()
         {
-            currentPos.Y += 1;
+            Vector2 newPos = currentPos;
+            newPos.Y += moveSpeed;
+            float left = newPos.X;
+            float bottom = newPos.Y + spriteDim.Height - 1;
+            float right = newPos.X + spriteDim.Width - 1;
+
+            if (currentLevel.IsWall(left, bottom) || currentLevel.IsWall(right, bottom))
+            {
+
+            }
+            else
+            {
+                currentPos = newPos;
+            }
         }
 
         public virtual void Left()
         {
-            currentPos.X -= 1;
+            Vector2 newPos = currentPos;
+            newPos.X -= moveSpeed;
+            float left = newPos.X;
+            float bottom = newPos.Y + spriteDim.Height - 1;
+            float top = newPos.Y;
+
+            if (currentLevel.IsWall(left, top) || currentLevel.IsWall(left, bottom))
+            {
+
+            }
+            else
+            {
+                currentPos = newPos;
+            }
         }
 
         public virtual void Right()
         {
-            currentPos.X += 1;
+            Vector2 newPos = currentPos;
+            newPos.X += moveSpeed;
+            float top = newPos.Y;
+            float bottom = newPos.Y + spriteDim.Height - 1;
+            float right = newPos.X + spriteDim.Width - 1;
+
+            if (currentLevel.IsWall(right, top) || currentLevel.IsWall(right, bottom))
+            {
+
+            }
+            else
+            {
+                currentPos = newPos;
+            }
         }
 
         public Vector2 GetCurrentPos()
