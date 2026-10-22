@@ -37,7 +37,7 @@ namespace StateMachineTest.scripts
             }
         }
 
-        public bool Caught(Player player)
+        /* public bool Caught(Player player)
         {
             Vector2 playerPos = player.GetCurrentPos();
 
@@ -47,6 +47,6 @@ namespace StateMachineTest.scripts
             }
             
             return false;
-        }
+        } */
     }
 }
