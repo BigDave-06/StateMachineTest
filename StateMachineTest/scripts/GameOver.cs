@@ -34,7 +34,7 @@ namespace StateMachineTest.scripts
 
         public void Draw(GraphicsDevice graphics)
         {
-            graphics.Clear(Color.Chocolate);
+            graphics.Clear(Color.Black);
         }
     }
 }

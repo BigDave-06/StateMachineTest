@@ -64,15 +64,15 @@ namespace StateMachineTest.scripts
 
                 case E_Gamestates.menu:
                     menu.Draw(graphics);
-                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.DarkOrange);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.Purple);
                     break;
                 case E_Gamestates.play:
                     play.Draw(graphics, spriteBatch);
-                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.Green);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.DarkGreen);
                     break;
                 case E_Gamestates.gameover:
                     gameover.Draw(graphics);
-                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 384, 0), Color.Black);
+                    spriteBatch.DrawString(font, screenText, new Vector2((play.GetScreenWH().X / 3) - 384, 0), Color.White);
                     break;
             }
 
