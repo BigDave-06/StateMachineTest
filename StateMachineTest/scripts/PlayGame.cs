@@ -75,7 +75,7 @@ namespace StateMachineTest.scripts
             //System.Console.WriteLine("Player lives left = " + player.GetLives());
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
-            if (enemy.Caught(player)) //if enemy catches player, reduce lives and reset pos
+            if (enemy.CollidesWith(player) || player.CollidesWith(enemy)) //if enemy catches player, reduce lives and reset pos
             {
                 player.ReduceLives();
                 System.Console.WriteLine("Player lives left = " + player.GetLives());
