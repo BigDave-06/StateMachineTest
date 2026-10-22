@@ -10,7 +10,8 @@ namespace StateMachineTest.scripts
         private int initLives;
         private int score;
 
-        public Player(Vector2 position, int lives, Level level, Rectangle rect, float speed) : base(position, level, rect, speed) //constructor initialises variables
+        public Player(Vector2 position, int lives, Level level, Rectangle rect, float speed) 
+            : base(position, level, rect, speed)        //constructor initialises variables
         {
             currentLives = lives;
             initLives = currentLives;
@@ -19,17 +20,17 @@ namespace StateMachineTest.scripts
 
         public int GetLives()
         {
-            return currentLives;
+            return currentLives;            //returns lives remaining
         }
 
         public void ReduceLives()
         {
-            currentLives -= 1;
+            currentLives -= 1;              //decrements player lives variable
         }
 
         public void ResetLives()
         {
-            currentLives = initLives;
+            currentLives = initLives;       //resets amount of lives to initial amount
         }
 
     }

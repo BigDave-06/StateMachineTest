@@ -16,7 +16,7 @@ namespace StateMachineTest.scripts
 
         public void Chase(Player player)
         {
-            Vector2 playerPos = player.GetCurrentPos();
+            Vector2 playerPos = player.GetCurrentPos();         //moves the enemy toward the players current position
 
             if (playerPos.X > currentPos.X)
             {

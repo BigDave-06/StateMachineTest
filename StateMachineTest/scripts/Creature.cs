@@ -16,7 +16,7 @@ namespace StateMachineTest.scripts
 
         public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
         {
-            currentPos = position;
+            currentPos = position;                  //defines variables to be inherited by all creature child classes
             initPos = currentPos;
             currentLevel = level;
             spriteDim = rect;
@@ -25,7 +25,7 @@ namespace StateMachineTest.scripts
 
         public virtual void Up()
         {
-            Vector2 newPos = currentPos;
+            Vector2 newPos = currentPos;                //up movement logic, runs wall collision checks with a temporary value
             newPos.Y -= moveSpeed;
             float left = newPos.X;
             float top = newPos.Y;
@@ -44,7 +44,7 @@ namespace StateMachineTest.scripts
 
         public virtual void Down()
         {
-            Vector2 newPos = currentPos;
+            Vector2 newPos = currentPos;                //down movement logic, runs wall collision checks with a temporary value
             newPos.Y += moveSpeed;
             float left = newPos.X;
             float bottom = newPos.Y + spriteDim.Height - 1;
@@ -62,7 +62,7 @@ namespace StateMachineTest.scripts
 
         public virtual void Left()
         {
-            Vector2 newPos = currentPos;
+            Vector2 newPos = currentPos;            //left movement logic, runs wall collision checks with a temporary value
             newPos.X -= moveSpeed;
             float left = newPos.X;
             float bottom = newPos.Y + spriteDim.Height - 1;
@@ -80,7 +80,7 @@ namespace StateMachineTest.scripts
 
         public virtual void Right()
         {
-            Vector2 newPos = currentPos;
+            Vector2 newPos = currentPos;            //right movement logic, runs wall collision checks with a temporary value
             newPos.X += moveSpeed;
             float top = newPos.Y;
             float bottom = newPos.Y + spriteDim.Height - 1;
@@ -98,37 +98,37 @@ namespace StateMachineTest.scripts
 
         public Vector2 GetCurrentPos()
         {
-            return currentPos;
+            return currentPos;              //gets current positions
         }
 
         public void ResetPos()
         {
-            currentPos = initPos;
+            currentPos = initPos;           //resets position to startpoint
         }
 
         public void LoadContent(ContentManager cm, string name)
         {
-            sprite = cm.Load<Texture2D>(name);
+            sprite = cm.Load<Texture2D>(name);                      //loads sprite texture for inherited classes
         }
 
         public void Draw(SpriteBatch spriteBatch, Rectangle rect)
         {
-            spriteBatch.Draw(sprite, currentPos, rect, Color.White);
+            spriteBatch.Draw(sprite, currentPos, rect, Color.White);    //draws loaded sprites
         }
 
         protected int GetWidth()
         {
-            return spriteDim.Width;
+            return spriteDim.Width;         //gets the width of a single sprite
         }
 
         protected int GetHeight()
         {
-            return spriteDim.Height;
+            return spriteDim.Height;        //gets the height of a single sprite
         }
 
         public bool CollidesWith(Creature creature)
         {
-            if (currentPos.X <= creature.currentPos.X + creature.GetWidth() - 1 && 
+            if (currentPos.X <= creature.currentPos.X + creature.GetWidth() - 1 &&          //runs AABB collision checks (tut 8)
                 currentPos.X + GetWidth() - 1 >= creature.currentPos.X &&
                 currentPos.Y <= creature.currentPos.Y + creature.GetHeight() - 1 &&
                 currentPos.Y + GetHeight() - 1 >= creature.currentPos.Y)

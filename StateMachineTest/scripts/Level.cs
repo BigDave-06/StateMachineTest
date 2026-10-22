@@ -15,14 +15,14 @@ namespace StateMachineTest.scripts
 
         public Level()
         {
-            levelNum = 1;
+            levelNum = 1;       //sets initial level to 1, builds level
 
             BuildNewLevel();
         }
 
         public void LoadContent(ContentManager cm, string name)
         {
-            wallTex = cm.Load<Texture2D>(name);
+            wallTex = cm.Load<Texture2D>(name);             //loads wall texture, defines width/height of wall, defines wall dimension vector
 
             int width = wallTex.Bounds.Width;
             int height = wallTex.Bounds.Height;
@@ -32,34 +32,34 @@ namespace StateMachineTest.scripts
 
         private int GetArrayWidth()
         {
-            return levelContents[0].Length;
+            return levelContents[0].Length;         //defines level array width
         }
 
         private int GetArrayHeight()
         {
-            return levelContents.Length;
+            return levelContents.Length;            //defines level array height
         }
 
-        public Vector2 GetLevelSize()
+        public Vector2 GetLevelSize()   
         {
             return new Vector2(
-                (GetArrayWidth() * wallDim.X), 
+                (GetArrayWidth() * wallDim.X),          //calculates the level size 
                 (GetArrayHeight() * wallDim.Y));
         }
 
         public void IncreaseLevelNum()
         {
-            levelNum++;
+            levelNum++;                         //increments level number
         }
 
         public int GetLevelNum()
         {
-            return levelNum;
+            return levelNum;                    //returns current level number
         }
 
         public void BuildNewLevel()
         {
-            levelContents = File.ReadAllLines(@"..\levels\level" + levelNum + ".txt");
+            levelContents = File.ReadAllLines(@"..\levels\level" + levelNum + ".txt");          //loads custom level .txt file, then reads said array
             foreach (var line in levelContents)
             {
                 Console.WriteLine(line);
@@ -68,14 +68,15 @@ namespace StateMachineTest.scripts
 
         public void ResetLevels()
         {
-            levelNum = 1;
+            levelNum = 1;                       //resets current level to 1, then builds it
 
             BuildNewLevel();
         }
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            for (int i = 0; i < GetArrayWidth(); i++)
+            for (int i = 0; i < GetArrayWidth(); i++)               //the logic behind the level building, draws a
+                                                                    //wall sprite whenever there is a 'W' in the array
             {
                 for (int j = 0; j < GetArrayHeight(); j++)
                 {
@@ -89,7 +90,7 @@ namespace StateMachineTest.scripts
 
         public bool IsWall(float x, float y)
         {
-            int arrayX = (int)(x / wallDim.X);
+            int arrayX = (int)(x / wallDim.X);                  //detects whether a specific point is a wall or not
             int arrayY = (int)(y / wallDim.Y);
 
             if (levelContents[arrayY][arrayX] == 'W')

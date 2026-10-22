@@ -15,7 +15,7 @@ namespace StateMachineTest
 
         public Game1()
         {
-            _graphics = new GraphicsDeviceManager(this);
+            _graphics = new GraphicsDeviceManager(this);            //defines root location, and sets cursor visible
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
         }
@@ -24,16 +24,16 @@ namespace StateMachineTest
         {
             // TODO: Add your initialization logic here
 
-            _sceneManager = new SceneManager(screenWH);
+            _sceneManager = new SceneManager(screenWH);         //defines the scene manager
 
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
-            _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _spriteBatch = new SpriteBatch(GraphicsDevice);        
 
-            _sceneManager.LoadContent(Content, _graphics);
+            _sceneManager.LoadContent(Content, _graphics);          //loads the graphics device and sprite variables for rendering
 
             // TODO: use this.Content to load your game content here
         }
@@ -45,18 +45,18 @@ namespace StateMachineTest
 
             // TODO: Add your update logic here
 
-            _sceneManager.Update(this, gameTime);
+            _sceneManager.Update(this, gameTime);       //advances gametime every tick
 
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(Color.CornflowerBlue);         //sets background colour
 
             // TODO: Add your drawing code here
 
-            _sceneManager.Draw(GraphicsDevice, _spriteBatch);
+            _sceneManager.Draw(GraphicsDevice, _spriteBatch);       //renders sprites, and graphics device variables
 
             base.Draw(gameTime);
         }

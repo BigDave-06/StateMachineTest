@@ -7,7 +7,7 @@ using System.Security.Policy;
 namespace StateMachineTest.scripts
 {
 
-    enum E_Gamestates
+    enum E_Gamestates //the different states the game can be in
     {
         menu,
         play,
@@ -25,7 +25,7 @@ namespace StateMachineTest.scripts
 
         public SceneManager(Vector2 screenDimensions)
         {
-            e_scene = E_Gamestates.menu; //constructs these objects
+            e_scene = E_Gamestates.menu; //constructs these objects to be called on
             play = new PlayGame();
             gameover = new GameOver();
 
@@ -39,13 +39,13 @@ namespace StateMachineTest.scripts
             {
                 //each scene update function returns an enum value
 
-                case E_Gamestates.menu:
+                case E_Gamestates.menu: 
                     SwitchState(menu.Update(game));
                     SetMessage("This is the Menu screen, Welcome");
                     break;
                 case E_Gamestates.play:
                     SwitchState(play.Update(game));
-                    SetMessage("This is the Gameplay screen, Level: " + play.GetLevelNumber()); //tutorial-6
+                    SetMessage("This is the Gameplay screen, Level: " + play.GetLevelNumber()); //tutorial-6, adds text to each scene
                     break;
                 case E_Gamestates.gameover:
                     SwitchState(gameover.Update(deltatime));
@@ -60,7 +60,7 @@ namespace StateMachineTest.scripts
 
             switch (e_scene) //switch statement attached to state enum
             {
-                //each scene update function returns an enum value
+                //each scene update function returns an enum value, as well as drawing the font in eache respective scene
 
                 case E_Gamestates.menu:
                     menu.Draw(graphics);
@@ -86,12 +86,12 @@ namespace StateMachineTest.scripts
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
-            play.LoadContent(cm, graphics);
+            play.LoadContent(cm, graphics);                 //loads content from the content manager, such as my font
             font = cm.Load<SpriteFont>("MojanglesFont");
             menu = new Menu(play.GetScreenWH());
         }
 
-        private void SetMessage(string text)
+        private void SetMessage(string text)            //sets the text on screen to an input variable
         {
             screenText = text;
         }

@@ -11,10 +11,10 @@ namespace StateMachineTest.scripts
 
         public Menu(Vector2 dimensions)
         {
-            screenWH = dimensions;
+            screenWH = dimensions;          //makes input variable = width/height of screen
         }
 
-        public E_Gamestates Update(Game1 game) //collision detection if statements
+        public E_Gamestates Update(Game1 game) //collision detection if statements, detects if cursor is in game window
         {
             if (Mouse.GetState().X >= 0 && 
                 Mouse.GetState().X <= screenWH.X - 1 && 
@@ -38,7 +38,7 @@ namespace StateMachineTest.scripts
 
         public void Draw(GraphicsDevice graphics)
         {
-            graphics.Clear(Color.HotPink);
+            graphics.Clear(Color.HotPink);                  //sets background colour
         }
 
     }

@@ -15,20 +15,21 @@ namespace StateMachineTest.scripts
 
         public PlayGame ()
         {
-            level = new Level();
+            level = new Level();        //
 
-            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (0, 0, 52, 72), 1.5f); //player start pos
+            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (0, 0, 52, 72), 1.5f); //player start pos, lives,
+                                                                                                      //current level, sprite/collision box, and speed
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
             System.Console.WriteLine("Player lives left = " + player.GetLives());
 
-            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(0, 0, 52, 72), 1); //enemy pos, etc
+            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(0, 0, 52, 72), 1); //enemy start pos, etc
 
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
         }
 
-        public E_Gamestates Update(Game1 game) //Input checks
+        public E_Gamestates Update(Game1 game) //Input checks for scene logic, and movement methods
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
@@ -51,7 +52,7 @@ namespace StateMachineTest.scripts
                 return E_Gamestates.gameover;
             }
 
-            if (Keyboard.GetState().IsKeyDown(Keys.W) || (Keyboard.GetState().IsKeyDown(Keys.Up)))
+            if (Keyboard.GetState().IsKeyDown(Keys.W) || (Keyboard.GetState().IsKeyDown(Keys.Up)))      //movement inputs
             {
                 player.Up();
             }
@@ -75,7 +76,7 @@ namespace StateMachineTest.scripts
             //System.Console.WriteLine("Player lives left = " + player.GetLives());
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
-            if (enemy.CollidesWith(player) || player.CollidesWith(enemy)) //if enemy catches player, reduce lives and reset pos
+            if (enemy.CollidesWith(player) || player.CollidesWith(enemy)) //if enemy collides with player, reduce lives and reset positions
             {
                 player.ReduceLives();
                 System.Console.WriteLine("Player lives left = " + player.GetLives());
@@ -83,7 +84,7 @@ namespace StateMachineTest.scripts
                 enemy.ResetPos();
             }
 
-            if (player.GetLives() == 0) //if player has 0 lives, reset
+            if (player.GetLives() == 0) //if player has 0 lives, reset level, render gameover screen
             {
                 player.ResetPos();
                 player.ResetLives();
@@ -100,32 +101,32 @@ namespace StateMachineTest.scripts
 
         public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch)
         {
-            graphics.Clear(Color.Aquamarine);
+            graphics.Clear(Color.Aquamarine); //background colour
 
-            level.Draw(spriteBatch);
+            level.Draw(spriteBatch);                                //draws player/enemy sprites
             player.Draw(spriteBatch, new Rectangle(0,0,52,72));
             enemy.Draw(spriteBatch, new Rectangle(0, 0, 52, 72));
         }
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
         {
-            player.LoadContent(cm, "Chara6");
+            player.LoadContent(cm, "Chara6");       //loads respective sprites
             enemy.LoadContent(cm, "Orc2");
             level.LoadContent(cm, "Wall1");
 
-            graphics.PreferredBackBufferWidth = (int)level.GetLevelSize().X;
+            graphics.PreferredBackBufferWidth = (int)level.GetLevelSize().X;        //renders correct screen size
             graphics.PreferredBackBufferHeight = (int)level.GetLevelSize().Y;
             graphics.ApplyChanges();
         }
 
         public Vector2 GetScreenWH()
         {
-            return level.GetLevelSize();
+            return level.GetLevelSize();        //gets width/height of level
         }
 
         public int GetLevelNumber()
         {
-            return level.GetLevelNum();
+            return level.GetLevelNum();         //returns current level number
         }
             
     }

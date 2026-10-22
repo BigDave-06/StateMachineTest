@@ -11,11 +11,11 @@ namespace StateMachineTest.scripts
 
         public GameOver()
         {
-            totalTime = 0.0f;
+            totalTime = 0.0f;           //defines the length and cooldown of gameover screen
             timeLimit = 5.0f;
         }
 
-        public E_Gamestates Update(double deltatime) //sets time limit for length of gameover screen
+        public E_Gamestates Update(double deltatime) //creates time limit for length of gameover screen
         {
             totalTime += deltatime;
 
@@ -34,7 +34,7 @@ namespace StateMachineTest.scripts
 
         public void Draw(GraphicsDevice graphics)
         {
-            graphics.Clear(Color.Black);
+            graphics.Clear(Color.Black);                    //sets the background colour
         }
     }
 }
