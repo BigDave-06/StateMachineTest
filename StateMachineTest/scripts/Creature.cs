@@ -115,5 +115,29 @@ namespace StateMachineTest.scripts
         {
             spriteBatch.Draw(sprite, currentPos, rect, Color.White);
         }
+
+        protected int GetWidth()
+        {
+            return spriteDim.Width;
+        }
+
+        protected int GetHeight()
+        {
+            return spriteDim.Height;
+        }
+
+        public bool CollidesWith(Creature creature)
+        {
+            if (currentPos.X <= creature.currentPos.X + creature.GetWidth() - 1 && 
+                currentPos.X + GetWidth() - 1 >= creature.currentPos.X &&
+                currentPos.Y <= creature.currentPos.Y + creature.GetHeight() - 1 &&
+                currentPos.Y + GetHeight() - 1 >= creature.currentPos.Y)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
     }
 }
