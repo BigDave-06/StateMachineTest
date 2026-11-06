@@ -25,7 +25,7 @@ namespace StateMachineTest.scripts
 
         public SceneManager(Vector2 screenDimensions)
         {
-            e_scene = E_Gamestates.menu; //constructs these objects to be called on
+            e_scene = E_Gamestates.menu;  //constructs these objects to be called on
             play = new PlayGame();
             gameover = new GameOver();
 
