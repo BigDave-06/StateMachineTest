@@ -54,7 +54,7 @@ namespace StateMachineTest.scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.W) || (Keyboard.GetState().IsKeyDown(Keys.Up)))      //movement inputs
             {
-                player.Up();
+                player.Up(2);
             }
             else if (Keyboard.GetState().IsKeyDown(Keys.S) || (Keyboard.GetState().IsKeyDown(Keys.Down)))
             {
@@ -112,7 +112,7 @@ namespace StateMachineTest.scripts
         {
             player.LoadContent(cm, "Chara6");       //loads respective sprites
             enemy.LoadContent(cm, "Orc2");
-            level.LoadContent(cm, "Wall1");
+            level.LoadContent(cm, "Wall1", "hplat1");
 
             graphics.PreferredBackBufferWidth = (int)level.GetLevelSize().X;        //renders correct screen size
             graphics.PreferredBackBufferHeight = (int)level.GetLevelSize().Y;

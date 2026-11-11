@@ -37,7 +37,7 @@ namespace StateMachineTest.scripts
             float top = newPos.Y;
             float right = newPos.X + spriteDim.Width - 1;
 
-            if (currentLevel.IsWall(left, top) || currentLevel.IsWall(right, top))
+            if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(right, top, 'W'))
             {
 
             }
@@ -53,21 +53,26 @@ namespace StateMachineTest.scripts
             
         }
 
-        public virtual void Down()
+        public virtual void Down(int speed)
         {
             Vector2 newPos = currentPos;                //down movement logic, runs wall collision checks with a temporary value
-            newPos.Y += moveSpeed;
+            newPos.Y += speed;
             float left = newPos.X;
             float bottom = newPos.Y + spriteDim.Height - 1;
             float right = newPos.X + spriteDim.Width - 1;
 
-            if (currentLevel.IsWall(left, bottom) || currentLevel.IsWall(right, bottom))
-            {
+            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'W') ||
+                currentLevel.IsTile((int)currentPos.X + (spriteDim.Width - 1), (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'W');
 
-            }
-            else
+            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'P') ||
+                currentLevel.IsTile((int)currentPos.X + (spriteDim.Width - 1), (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'P');
+
+            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),
+                (int)currentPos.Y + (spriteDim.Height - 1) + speed);
+
+            if (!onFloor && !(onPlatform && !sameRow))
             {
-                currentPos = newPos;
+                currentPos.Y += speed;
             }
         }
 
@@ -79,7 +84,7 @@ namespace StateMachineTest.scripts
             float bottom = newPos.Y + spriteDim.Height - 1;
             float top = newPos.Y;
 
-            if (currentLevel.IsWall(left, top) || currentLevel.IsWall(left, bottom))
+            if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(left, bottom, 'W'))
             {
 
             }
@@ -97,7 +102,7 @@ namespace StateMachineTest.scripts
             float bottom = newPos.Y + spriteDim.Height - 1;
             float right = newPos.X + spriteDim.Width - 1;
 
-            if (currentLevel.IsWall(right, top) || currentLevel.IsWall(right, bottom))
+            if (currentLevel.IsTile(right, top, 'W') || currentLevel.IsTile(right, bottom, 'W'))
             {
 
             }
@@ -152,6 +157,20 @@ namespace StateMachineTest.scripts
 
         protected void SetIsJumping()
         {
+            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||
+                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'W');
+
+            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'P') ||
+                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'P');
+
+            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),
+                (int)currentPos.Y + (spriteDim.Height - 1) + 1);
+
+            if (onFloor || (onPlatform && !sameRow))
+            {
+                isJumping = true;
+                currentH = 0;
+            }    
 
         }
 
@@ -159,8 +178,8 @@ namespace StateMachineTest.scripts
         {
             if (isJumping == true)
             {
-                Up();
-                currentH =+ speed;
+                Up((int)moveSpeed);
+                currentH += (int)moveSpeed;
 
                 if (currentH >= maxH)
                 { 

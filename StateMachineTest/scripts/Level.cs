@@ -12,6 +12,7 @@ namespace StateMachineTest.scripts
         private Vector2 wallDim;
         private string[] levelContents;
         private int levelNum;
+        private Texture2D platTex;
 
         public Level()
         {
@@ -20,7 +21,7 @@ namespace StateMachineTest.scripts
             BuildNewLevel();
         }
 
-        public void LoadContent(ContentManager cm, string name)
+        public void LoadContent(ContentManager cm, string name, string platname)
         {
             wallTex = cm.Load<Texture2D>(name);             //loads wall texture, defines width/height of wall, defines wall dimension vector
 
@@ -28,6 +29,8 @@ namespace StateMachineTest.scripts
             int height = wallTex.Bounds.Height;
 
             wallDim = new Vector2(width, height);
+
+            platTex = cm.Load<Texture2D>(platname);
         }
 
         private int GetArrayWidth()
@@ -84,16 +87,34 @@ namespace StateMachineTest.scripts
                     {
                         spriteBatch.Draw(wallTex, new Vector2(wallTex.Width * i, wallTex.Height * j), Color.White);
                     }
+
+                    if (levelContents[j][i] == 'P')
+                    {
+                        spriteBatch.Draw(platTex, new Vector2(wallTex.Width * i, wallTex.Height * j), Color.White);
+                    }
                 }
             }
         }
 
-        public bool IsWall(float x, float y)
+        public bool IsTile(float x, float y, char tileType)
         {
-            int arrayX = (int)(x / wallDim.X);                  //detects whether a specific point is a wall or not
+            int arrayX = (int)(x / wallDim.X);                  //detects whether a specific point is a unique tile or not
             int arrayY = (int)(y / wallDim.Y);
 
-            if (levelContents[arrayY][arrayX] == 'W')
+            if (levelContents[arrayY][arrayX] == tileType)      //looks through the level.txt and compares chars
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool IsInSameRow(int yVal1, int yVal2)
+        {
+            int first = yVal1 / (int) wallDim.Y;
+            int second = yVal2 / (int) wallDim.Y;
+
+            if (first == second)
             {
                 return true;
             }

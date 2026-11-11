@@ -29,11 +29,11 @@ namespace StateMachineTest.scripts
 
             if (playerPos.Y > currentPos.Y)
             {
-                Down();
+                Down((int)moveSpeed);
             }
             else if (playerPos.Y < currentPos.Y)
             {
-                Up();
+                Up((int)moveSpeed);
             }
         }
 
