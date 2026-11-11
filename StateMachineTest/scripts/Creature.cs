@@ -13,6 +13,9 @@ namespace StateMachineTest.scripts
         protected Level currentLevel;
         protected Rectangle spriteDim;
         protected float moveSpeed;
+        protected bool isJumping;
+        protected int maxH;
+        protected int currentH;
 
         public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
         {
@@ -21,12 +24,15 @@ namespace StateMachineTest.scripts
             currentLevel = level;
             spriteDim = rect;
             moveSpeed = speed;
+            isJumping = false;
+            maxH = 170;
+            currentH = 0;
         }
 
-        public virtual void Up()
+        public virtual void Up(int speed)
         {
             Vector2 newPos = currentPos;                //up movement logic, runs wall collision checks with a temporary value
-            newPos.Y -= moveSpeed;
+            newPos.Y -= speed;
             float left = newPos.X;
             float top = newPos.Y;
             float right = newPos.X + spriteDim.Width - 1;
@@ -38,6 +44,11 @@ namespace StateMachineTest.scripts
             else
             {
                 currentPos = newPos;
+                
+                if (isJumping == true)
+                {
+                    isJumping = false;
+                }
             }
             
         }
@@ -137,6 +148,31 @@ namespace StateMachineTest.scripts
             }
 
             return false;
+        }
+
+        protected void SetIsJumping()
+        {
+
+        }
+
+        protected void JumpOrFall()
+        {
+            if (isJumping == true)
+            {
+                Up();
+                currentH =+ speed;
+
+                if (currentH >= maxH)
+                { 
+                    isJumping = false; 
+                }
+            }
+
+            else
+            {
+                Down();
+            }
+                
         }
 
     }
