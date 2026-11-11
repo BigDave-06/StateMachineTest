@@ -12,12 +12,15 @@ namespace StateMachineTest.scripts
         private Enemy enemy;
         private Player player;
         private Level level;
+        private bool jumpIsPressed;
 
         public PlayGame ()
         {
-            level = new Level();        //
+            level = new Level();        
 
-            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (0, 0, 52, 72), 1.5f); //player start pos, lives,
+            jumpIsPressed = false;
+
+            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (0, 0, 52, 72), 2f); //player start pos, lives,
                                                                                                       //current level, sprite/collision box, and speed
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
@@ -36,7 +39,9 @@ namespace StateMachineTest.scripts
                 return E_Gamestates.menu;
             }
 
-            if (Keyboard.GetState().IsKeyDown(Keys.D2) && level.GetLevelNum() < 2)
+            player.JumpOrFall();
+
+            /*if (Keyboard.GetState().IsKeyDown(Keys.D2) && level.GetLevelNum() < 2)
             {
                 level.IncreaseLevelNum();
                 level.BuildNewLevel();
@@ -45,7 +50,7 @@ namespace StateMachineTest.scripts
             if (Keyboard.GetState().IsKeyDown(Keys.D1) && level.GetLevelNum() > 1)
             {
                 level.ResetLevels();
-            }
+            } */
 
             if (Keyboard.GetState().IsKeyDown(Keys.Q))
             {
@@ -54,12 +59,23 @@ namespace StateMachineTest.scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.W) || (Keyboard.GetState().IsKeyDown(Keys.Up)))      //movement inputs
             {
-                player.Up(2);
+                if (jumpIsPressed == false)
+                {
+                    jumpIsPressed = true;
+                    player.SetIsJumping();
+                }
             }
-            else if (Keyboard.GetState().IsKeyDown(Keys.S) || (Keyboard.GetState().IsKeyDown(Keys.Down)))
+
+            if (Keyboard.GetState().IsKeyUp(Keys.W) &&
+                Keyboard.GetState().IsKeyUp(Keys.Up))
+            {
+                jumpIsPressed = false;
+            }
+
+            /*else if (Keyboard.GetState().IsKeyDown(Keys.S) || (Keyboard.GetState().IsKeyDown(Keys.Down)))
             {
                 player.Down();
-            }
+            }*/
 
             if (Keyboard.GetState().IsKeyDown(Keys.A) || (Keyboard.GetState().IsKeyDown(Keys.Left)))
             {

@@ -25,7 +25,7 @@ namespace StateMachineTest.scripts
             spriteDim = rect;
             moveSpeed = speed;
             isJumping = false;
-            maxH = 170;
+            maxH = 150;
             currentH = 0;
         }
 
@@ -39,16 +39,14 @@ namespace StateMachineTest.scripts
 
             if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(right, top, 'W'))
             {
-
-            }
-            else
-            {
-                currentPos = newPos;
-                
                 if (isJumping == true)
                 {
                     isJumping = false;
                 }
+            }
+            else
+            {
+                currentPos = newPos;
             }
             
         }
@@ -155,7 +153,7 @@ namespace StateMachineTest.scripts
             return false;
         }
 
-        protected void SetIsJumping()
+        public void SetIsJumping()
         {
             bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||
                 currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'W');
@@ -174,7 +172,7 @@ namespace StateMachineTest.scripts
 
         }
 
-        protected void JumpOrFall()
+        public void JumpOrFall()
         {
             if (isJumping == true)
             {
@@ -189,7 +187,7 @@ namespace StateMachineTest.scripts
 
             else
             {
-                Down();
+                Down((int)moveSpeed);
             }
                 
         }
