@@ -79,7 +79,7 @@ namespace StateMachineTest.scripts
         public void Draw(SpriteBatch spriteBatch)
         {
             for (int i = 0; i < GetArrayWidth(); i++)               //the logic behind the level building, draws a
-                                                                    //wall sprite whenever there is a 'W' in the array
+                                                                    //wall sprite whenever there is a 'W' in the array. platforn when 'P'
             {
                 for (int j = 0; j < GetArrayHeight(); j++)
                 {
@@ -111,10 +111,10 @@ namespace StateMachineTest.scripts
 
         public bool IsInSameRow(int yVal1, int yVal2)
         {
-            int first = yVal1 / (int) wallDim.Y;
+            int first = yVal1 / (int) wallDim.Y;            //uses y values to detect whether the player is on the same row as a platform
             int second = yVal2 / (int) wallDim.Y;
 
-            if (first == second)
+            if (first == second)                //if y values are equal, then the bool is true
             {
                 return true;
             }

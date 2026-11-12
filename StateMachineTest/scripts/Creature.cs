@@ -37,8 +37,8 @@ namespace StateMachineTest.scripts
             float top = newPos.Y;
             float right = newPos.X + spriteDim.Width - 1;
 
-            if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(right, top, 'W'))
-            {
+            if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(right, top, 'W'))    //detects if a wall is above the player, if true
+            {                                                                                   //the player stops jumping and falls
                 if (isJumping == true)
                 {
                     isJumping = false;
@@ -59,13 +59,13 @@ namespace StateMachineTest.scripts
             float bottom = newPos.Y + spriteDim.Height - 1;
             float right = newPos.X + spriteDim.Width - 1;
 
-            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'W') ||
+            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'W') ||               //detects if the player is grounded
                 currentLevel.IsTile((int)currentPos.X + (spriteDim.Width - 1), (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'W');
 
-            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'P') ||
+            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'P') ||            //detects if the player is on platform
                 currentLevel.IsTile((int)currentPos.X + (spriteDim.Width - 1), (int)currentPos.Y + (spriteDim.Height - 1) + speed, 'P');
 
-            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),
+            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),     //check the pixel below the player to see if stood on platform
                 (int)currentPos.Y + (spriteDim.Height - 1) + speed);
 
             if (!onFloor && !(onPlatform && !sameRow))
@@ -155,7 +155,7 @@ namespace StateMachineTest.scripts
 
         public void SetIsJumping()
         {
-            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||
+            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||             //
                 currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'W');
 
             bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'P') ||
