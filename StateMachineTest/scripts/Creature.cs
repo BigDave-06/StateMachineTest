@@ -7,6 +7,15 @@ namespace StateMachineTest.scripts
 {
     internal class Creature
     {
+        public enum AnimStates
+        {
+            Left,
+            Right,
+            Up,
+            Down,
+            Idle
+        }
+
         protected Vector2 initPos;
         protected Vector2 currentPos;
         protected Texture2D sprite;
@@ -16,6 +25,10 @@ namespace StateMachineTest.scripts
         protected bool isJumping;
         protected int maxH;
         protected int currentH;
+        private int animFrameIndex;
+        private double currentFrameTime;
+        private double frameTimeLimit;
+        private AnimStates currentAnimState;  
 
         public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
         {
@@ -27,6 +40,10 @@ namespace StateMachineTest.scripts
             isJumping = false;
             maxH = 150;
             currentH = 0;
+            animFrameIndex = 0;
+            currentFrameTime = 0.0f;
+            frameTimeLimit = 0.05f;
+            currentAnimState = AnimStates.Idle;
         }
 
         public virtual void Up(int speed)
@@ -190,6 +207,22 @@ namespace StateMachineTest.scripts
                 Down((int)moveSpeed);
             }
                 
+        }
+
+        public void SetFrame(double deltaTime)
+        {
+            currentFrameTime += deltaTime;
+
+            if (currentFrameTime >= frameTimeLimit)
+            {
+                animFrameIndex++;
+                currentFrameTime = 0.0f;
+
+                if (animFrameIndex == 3)
+                {
+                    animFrameIndex = 0;
+                }
+            }
         }
 
     }
