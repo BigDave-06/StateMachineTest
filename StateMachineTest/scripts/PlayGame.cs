@@ -20,19 +20,19 @@ namespace StateMachineTest.scripts
 
             jumpIsPressed = false;
 
-            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (0, 0, 52, 72), 2f); //player start pos, lives,
+            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (52 * 3, 72 * 4, 52, 72), 2f); //player start pos, lives,
                                                                                                       //current level, sprite/collision box, and speed
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
             System.Console.WriteLine("Player lives left = " + player.GetLives());
 
-            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(0, 0, 52, 72), 1); //enemy start pos, etc
+            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(52 * 9, 72 * 4, 52, 72), 1); //enemy start pos, etc
 
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
         }
 
-        public E_Gamestates Update(Game1 game) //Input checks for scene logic, and movement methods
+        public E_Gamestates Update(Game1 game, double delta) //Input checks for scene logic, and movement methods
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
@@ -80,13 +80,27 @@ namespace StateMachineTest.scripts
             if (Keyboard.GetState().IsKeyDown(Keys.A) || (Keyboard.GetState().IsKeyDown(Keys.Left)))
             {
                 player.Left();
+                player.SetAnimState(Creature.AnimStates.Left);
             }
             else if (Keyboard.GetState().IsKeyDown(Keys.D) || (Keyboard.GetState().IsKeyDown(Keys.Right)))
             {
                 player.Right();
+                player.SetAnimState(Creature.AnimStates.Right);
             }
 
-                enemy.Chase(player); //enemy starts chasing player
+            player.SetFrame(delta);
+
+            if (Keyboard.GetState().IsKeyUp(Keys.A) &&
+                Keyboard.GetState().IsKeyUp(Keys.Left) &&
+                Keyboard.GetState().IsKeyUp(Keys.D) &&
+                Keyboard.GetState().IsKeyUp(Keys.Right))
+            {
+                player.SetAnimState(Creature.AnimStates.Idle);
+            }
+
+            enemy.Chase(player); //enemy starts chasing player
+
+            enemy.SetFrame(delta);
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos());
             //System.Console.WriteLine("Player lives left = " + player.GetLives());
@@ -120,8 +134,8 @@ namespace StateMachineTest.scripts
             graphics.Clear(Color.Aquamarine); //background colour
 
             level.Draw(spriteBatch);                                //draws player/enemy sprites
-            player.Draw(spriteBatch, new Rectangle(0,0,52,72));
-            enemy.Draw(spriteBatch, new Rectangle(0, 0, 52, 72));
+            player.Draw(spriteBatch);
+            enemy.Draw(spriteBatch);
         }
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)

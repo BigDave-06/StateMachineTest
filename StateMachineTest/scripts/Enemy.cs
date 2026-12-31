@@ -32,12 +32,20 @@ namespace StateMachineTest.scripts
             if (playerPos.Y > currentPos.Y)
             {
                 Down((int)moveSpeed);
-                SetAnimState(AnimStates.Down);
+
+                if (playerPos.X == currentPos.X)
+                {
+                    SetAnimState(AnimStates.Down);
+                }
             }
             else if (playerPos.Y < currentPos.Y)
             {
                 Up((int)moveSpeed);
-                SetAnimState(AnimStates.Up);
+
+                if (playerPos.X == currentPos.X)
+                {
+                    SetAnimState(AnimStates.Up);
+                }
             }
         }
 

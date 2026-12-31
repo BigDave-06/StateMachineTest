@@ -44,7 +44,7 @@ namespace StateMachineTest.scripts
                     SetMessage("This is the Menu screen, Welcome");
                     break;
                 case E_Gamestates.play:
-                    SwitchState(play.Update(game));
+                    SwitchState(play.Update(game, deltatime));
                     SetMessage("This is the Gameplay screen, Level: " + play.GetLevelNumber()); //tutorial-6, adds text to each scene
                     break;
                 case E_Gamestates.gameover:
