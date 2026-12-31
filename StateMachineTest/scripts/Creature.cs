@@ -142,9 +142,40 @@ namespace StateMachineTest.scripts
             sprite = cm.Load<Texture2D>(name);                      //loads sprite texture for inherited classes
         }
 
-        public void Draw(SpriteBatch spriteBatch, Rectangle rect)
+        public void Draw(SpriteBatch spriteBatch)
         {
-            spriteBatch.Draw(sprite, currentPos, rect, Color.White);    //draws loaded sprites
+            switch (currentAnimState)    //draws loaded sprites
+            {
+
+
+                case AnimStates.Left:
+                    spriteBatch.Draw(sprite, currentPos,
+                    new Rectangle(spriteDim.X + animFrameIndex * spriteDim.Width,
+                        spriteDim.Y + spriteDim.Height, spriteDim.Width, spriteDim.Height),
+                    Color.White);
+                    break;
+                case AnimStates.Right:
+                    spriteBatch.Draw(sprite, currentPos,
+                    new Rectangle(spriteDim.X + animFrameIndex * spriteDim.Width,
+                        spriteDim.Y + spriteDim.Height * 2, spriteDim.Width, spriteDim.Height),
+                    Color.White);
+                    break;
+                case AnimStates.Up:
+                    spriteBatch.Draw(sprite, currentPos,
+                    new Rectangle(spriteDim.X + animFrameIndex * spriteDim.Width,
+                        spriteDim.Y + spriteDim.Height * 3, spriteDim.Width, spriteDim.Height),
+                    Color.White);
+                    break;
+                case AnimStates.Down:
+                    spriteBatch.Draw(sprite, currentPos,
+                    new Rectangle(spriteDim.X + animFrameIndex * spriteDim.Width,
+                        spriteDim.Y, spriteDim.Width, spriteDim.Height),
+                    Color.White);
+                    break;
+                case AnimStates.Idle:
+                    spriteBatch.Draw(sprite, currentPos, spriteDim, Color.White);
+                    break;
+            }
         }
 
         protected int GetWidth()
@@ -207,6 +238,11 @@ namespace StateMachineTest.scripts
                 Down((int)moveSpeed);
             }
                 
+        }
+
+        public void SetAnimState(AnimStates animStates)
+        {
+            currentAnimState = animStates;
         }
 
         public void SetFrame(double deltaTime)
