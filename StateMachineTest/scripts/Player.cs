@@ -23,6 +23,11 @@ namespace StateMachineTest.scripts
             return currentLives;            //returns lives remaining
         }
 
+        public int GetScore()
+        {
+            return score;            //returns current score
+        }
+
         public void ReduceLives()
         {
             currentLives -= 1;              //decrements player lives variable

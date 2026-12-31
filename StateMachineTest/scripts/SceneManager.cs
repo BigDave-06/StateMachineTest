@@ -65,7 +65,7 @@ namespace StateMachineTest.scripts
                     hud.DrawString(spriteBatch, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.Purple);
                     break;
                 case E_Gamestates.play:
-                    play.Draw(graphics, spriteBatch);
+                    play.Draw(graphics, spriteBatch, hud);
                     break;
                 case E_Gamestates.gameover:
                     gameover.Draw(graphics);

@@ -129,13 +129,23 @@ namespace StateMachineTest.scripts
             return E_Gamestates.play;
         }
 
-        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch)
+        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch, HUD gameHUD)
         {
             graphics.Clear(Color.Aquamarine); //background colour
 
             level.Draw(spriteBatch);                                //draws player/enemy sprites
             player.Draw(spriteBatch);
             enemy.Draw(spriteBatch);
+
+            gameHUD.SetMessage("Level: " + GetLevelNumber());
+            gameHUD.DrawString(spriteBatch, new Vector2((GetScreenWH().X / 2) - 100, 0), Color.Blue);
+
+            gameHUD.SetMessage("Lives: ");
+            gameHUD.DrawString(spriteBatch, new Vector2(20, 10), Color.Blue);
+            gameHUD.DrawLives(spriteBatch, new Vector2(0,20), player.GetLives());
+
+            gameHUD.SetMessage("Score: " + player.GetScore());
+            gameHUD.DrawString(spriteBatch, new Vector2(GetScreenWH().X - 300, 0), Color.Blue);
         }
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
