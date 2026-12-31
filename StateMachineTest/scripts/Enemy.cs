@@ -21,19 +21,23 @@ namespace StateMachineTest.scripts
             if (playerPos.X > currentPos.X)
             {
                 Right();
+                SetAnimState(AnimStates.Right);
             }
             else if (playerPos.X < currentPos.X)
             {
                 Left();
+                SetAnimState(AnimStates.Left);
             }
 
             if (playerPos.Y > currentPos.Y)
             {
                 Down((int)moveSpeed);
+                SetAnimState(AnimStates.Down);
             }
             else if (playerPos.Y < currentPos.Y)
             {
                 Up((int)moveSpeed);
+                SetAnimState(AnimStates.Up);
             }
         }
 
