@@ -268,7 +268,7 @@ namespace StateMachineTest.scripts
 
             spriteBatch.End();
 
-            graphics.SetRenderTarget(null);
+            graphics.SetRenderTarget(null);             //a
         }
 
     }
