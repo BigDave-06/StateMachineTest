@@ -198,12 +198,12 @@ namespace StateMachineTest.scripts
             }
         }
 
-        protected int GetWidth()
+        public int GetWidth()
         {
             return spriteDim.Width;         //gets the width of a single sprite
         }
 
-        protected int GetHeight()
+        public int GetHeight()
         {
             return spriteDim.Height;        //gets the height of a single sprite
         }

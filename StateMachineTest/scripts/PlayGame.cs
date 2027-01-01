@@ -1,14 +1,20 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System.IO;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Media;
+using System.Collections.Generic;
+using System.IO;
 
 namespace StateMachineTest.scripts
 {
     internal class PlayGame
     {
+
+        private const double shotTimerLimit = 1.0f;
+        private const int maxPlayerBullets = 5;
+        private const int maxEnemyBullets = 10;
 
         private Enemy enemy;
         private Player player;
@@ -21,6 +27,11 @@ namespace StateMachineTest.scripts
         private Vector2 currentPosition;
         private Audio audio;
         private bool isPlaying;
+        private double shotTimer;
+        private List<Projectile> playerBullets;
+        private List<Projectile> enemyBullets;
+        private bool shooting;
+        private bool canShoot;
 
         public PlayGame (Audio audio)
         {
@@ -43,6 +54,11 @@ namespace StateMachineTest.scripts
             this.audio = audio;
             isPlaying = false;
 
+            shooting = false;
+            canShoot = true;
+            shotTimer = shotTimerLimit;
+            playerBullets = new List<Projectile>();
+            enemyBullets = new List<Projectile>();
         }
 
         public E_Gamestates Update(Game1 game, double delta, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice) //Input checks for scene logic, and movement methods
@@ -51,6 +67,41 @@ namespace StateMachineTest.scripts
             {
                 audio.PlaySong(1, true);
                 isPlaying = true;
+            }
+
+            if (shooting == true)
+            {
+                shotTimer -= delta;
+
+                if (shotTimer <= 0)
+                {
+                    shooting = false;
+                    shotTimer = shotTimerLimit;
+                }
+            }
+
+            if (Keyboard.GetState().IsKeyDown(Keys.Space) &&
+                shooting == false && canShoot == true)
+            {
+                shooting = true;
+                canShoot = false;
+
+                for (int i = 0; i < maxPlayerBullets; i++)
+                {
+                    if (playerBullets[i].GetInUse() == false)
+                    {
+                        playerBullets[i].Activate(new Vector2(
+                            player.GetCurrentPos().X + player.GetWidth(), 
+                            player.GetCurrentPos().Y + player.GetHeight() / 2));
+
+                        break;
+                    }
+                }
+            }
+
+            if (Keyboard.GetState().IsKeyUp(Keys.Space))
+            {
+                canShoot = true;
             }
 
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
@@ -142,18 +193,75 @@ namespace StateMachineTest.scripts
 
             enemy.SetFrame(delta);
 
+            float cameraX = MathHelper.Clamp(
+                player.GetCurrentPos().X - graphics.PreferredBackBufferWidth / 2,
+                0, GetLevelWH().X - graphics.PreferredBackBufferWidth);
+
+            float cameraY = MathHelper.Clamp(
+                player.GetCurrentPos().Y - graphics.PreferredBackBufferHeight / 2,
+                0, GetLevelWH().Y - graphics.PreferredBackBufferHeight);
+
+            if (enemy.GetCurrentPos().X > cameraX &&
+                enemy.GetCurrentPos().X < cameraX + graphics.PreferredBackBufferWidth &&
+                enemy.GetCurrentPos().Y > cameraY &&
+                enemy.GetCurrentPos().Y < cameraY + graphics.PreferredBackBufferHeight)
+            {
+                int chance = System.Random.Shared.Next(0, 100);
+
+                if (chance == 0)
+                {
+                    for (int i = 0; i < maxEnemyBullets; i++)
+                    {
+                        if (enemyBullets[i].GetInUse() == false)
+                        {
+                            enemyBullets[i].Activate(new Vector2(
+                                enemy.GetCurrentPos().X - 24,
+                                enemy.GetCurrentPos().Y + enemy.GetHeight() / 2));
+
+                            break;
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < maxPlayerBullets; i++)
+            {
+                if (playerBullets[i].GetInUse() == true)
+                {
+                    playerBullets[i].Update(level, false);
+                    playerBullets[i].CheckOffScreen(cameraX, cameraY);
+
+                    if (playerBullets[i].GetInUse() &&
+                        playerBullets[i].CollidesWith(enemy))
+                    {
+                        enemy.ResetPos();
+                    }
+                }
+            }
+
+            for (int i = 0; i < maxEnemyBullets; i++)
+            {
+                if (enemyBullets[i].GetInUse() == true)
+                {
+                    enemyBullets[i].Update(level, true);
+                    enemyBullets[i].CheckOffScreen(cameraX, cameraY);
+
+                    if (enemyBullets[i].GetInUse() &&
+                        enemyBullets[i].CollidesWith(player))
+                    {
+                        DamagePlayer();
+                        break;
+                    }
+                }
+            }
+
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos());
             //System.Console.WriteLine("Player lives left = " + player.GetLives());
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
             if (enemy.CollidesWith(player) || player.CollidesWith(enemy)) //if enemy collides with player, reduce lives and reset positions
             {
-                audio.PlaySFX(0.5f, 3);
-
-                player.ReduceLives();
-                System.Console.WriteLine("Player lives left = " + player.GetLives());
-                player.ResetPos();
-                enemy.ResetPos();
+                DamagePlayer();
             }
 
             if (player.GetLives() == 0) //if player has 0 lives, reset level, render gameover screen
@@ -233,6 +341,18 @@ namespace StateMachineTest.scripts
             background = cm.Load<Texture2D>("backgroundCastlesbig");
             background2 = cm.Load<Texture2D>("castle_grey");
             foreground = cm.Load<Texture2D>("tree31");
+
+            for (int i = 0; i < maxPlayerBullets; i++)
+            {
+                playerBullets.Add(new Projectile(cm, graphicsDevice, graphics, 10));
+                playerBullets[i].LoadContent("PlayerBolt");
+            }
+
+            for (int i = 0; i < maxEnemyBullets; i++)
+            {
+                enemyBullets.Add(new Projectile(cm, graphicsDevice, graphics, 5));
+                enemyBullets[i].LoadContent("EnemyFire");
+            }
         }
 
         public Vector2 GetLevelWH()
@@ -269,6 +389,22 @@ namespace StateMachineTest.scripts
             player.Draw(spriteBatch);
             enemy.Draw(spriteBatch);
 
+            for (int i = 0; i < maxPlayerBullets ;i++)
+            {
+                if (playerBullets[i].GetInUse() == true)
+                {
+                    playerBullets[i].Draw(spriteBatch);
+                }
+            }
+
+            for (int i = 0; i < maxEnemyBullets; i++)
+            {
+                if (enemyBullets[i].GetInUse() == true)
+                {
+                    enemyBullets[i].Draw(spriteBatch);
+                }
+            }
+
             for (int i = 0; i < 10; i++)
             {
                 spriteBatch.Draw(foreground, new Vector2(500 * i + currentPosition.X * 1.25f, 
@@ -304,7 +440,41 @@ namespace StateMachineTest.scripts
             renderTarget = new RenderTarget2D(graphicsDevice,
                 (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
 
+            shooting = false;
+            canShoot = true;
+            shotTimer = shotTimerLimit;
+
+            ResetProjectiles();
+
             StopMusic();
+        }
+
+        private void DamagePlayer()
+        {
+            audio.PlaySFX(0.5f, 3);
+            player.ReduceLives();
+
+            System.Console.WriteLine("player lives left: " + player.GetLives());
+
+            player.ResetPos();
+            enemy.ResetPos();
+
+            ResetProjectiles();
+
+            currentPosition = Vector2.Zero;
+        }
+
+        private void ResetProjectiles()
+        {
+            foreach (Projectile bullet in playerBullets)
+            {
+                bullet.Reset();
+            }
+
+            foreach (Projectile bullet in enemyBullets)
+            {
+                bullet.Reset();
+            }
         }
 
     }
