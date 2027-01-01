@@ -24,7 +24,7 @@ namespace StateMachineTest
         {
             // TODO: Add your initialization logic here
 
-            _sceneManager = new SceneManager(screenWH);         //defines the scene manager
+            _sceneManager = new SceneManager(screenWH, Content);         //defines the scene manager
 
             base.Initialize();
         }
@@ -33,7 +33,7 @@ namespace StateMachineTest
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);        
 
-            _sceneManager.LoadContent(Content, _graphics, GraphicsDevice);          //loads the graphics device and sprite variables for rendering
+            _sceneManager.LoadContent(_graphics, GraphicsDevice);          //loads the graphics device and sprite variables for rendering
 
             // TODO: use this.Content to load your game content here
         }

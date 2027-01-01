@@ -30,8 +30,9 @@ namespace StateMachineTest.scripts
         private double frameTimeLimit;
         private AnimStates currentAnimState;
         private bool canScroll;
+        private Audio audio;
 
-        public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
+        public Creature(Vector2 position, Level level, Rectangle rect, float speed, Audio audio) 
         {
             currentPos = position;                  //defines variables to be inherited by all creature child classes
             initPos = currentPos;
@@ -46,6 +47,7 @@ namespace StateMachineTest.scripts
             frameTimeLimit = 0.05f;
             currentAnimState = AnimStates.Idle;
             canScroll = false;
+            this.audio = audio;
         }
 
         public virtual void Up(int speed)
@@ -93,7 +95,7 @@ namespace StateMachineTest.scripts
             }
         }
 
-        public virtual void Left()
+        public virtual void Left(int index, float volume)
         {
             Vector2 newPos = currentPos;            //left movement logic, runs wall collision checks with a temporary value
             newPos.X -= moveSpeed;
@@ -109,10 +111,15 @@ namespace StateMachineTest.scripts
             {
                 currentPos = newPos;
                 canScroll = true;
+
+                if (!isJumping && IsGrounded())
+                {
+                    audio.PlaySFX(volume, index);
+                }
             }
         }
 
-        public virtual void Right()
+        public virtual void Right(int index, float volume)
         {
             Vector2 newPos = currentPos;            //right movement logic, runs wall collision checks with a temporary value
             newPos.X += moveSpeed;
@@ -128,6 +135,11 @@ namespace StateMachineTest.scripts
             {
                 currentPos = newPos;
                 canScroll = true;
+
+                if (!isJumping && IsGrounded())
+                {
+                    audio.PlaySFX(volume, index);
+                }
             }
         }
 
@@ -139,6 +151,10 @@ namespace StateMachineTest.scripts
         public void ResetPos()
         {
             currentPos = initPos;           //resets position to startpoint
+            isJumping = false;
+            currentH = 0;
+            canScroll = false;
+            SetAnimState(AnimStates.Idle);
         }
 
         public void LoadContent(ContentManager cm, string name)
@@ -207,21 +223,13 @@ namespace StateMachineTest.scripts
 
         public void SetIsJumping()
         {
-            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||             //
-                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'W');
-
-            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'P') ||
-                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'P');
-
-            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),
-                (int)currentPos.Y + (spriteDim.Height - 1) + 1);
-
-            if (onFloor || (onPlatform && !sameRow))
+            if (IsGrounded())
             {
                 isJumping = true;
                 currentH = 0;
-            }    
 
+                audio.PlaySFX(0.25f, 2);
+            }    
         }
 
         public void JumpOrFall()
@@ -273,6 +281,20 @@ namespace StateMachineTest.scripts
         public bool GetCanScroll()
         {
             return canScroll;
+        }
+
+        private bool IsGrounded()
+        {
+            bool onFloor = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'W') ||             //
+                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'W');
+
+            bool onPlatform = currentLevel.IsTile((int)currentPos.X, (int)currentPos.Y + spriteDim.Height, 'P') ||
+                currentLevel.IsTile((int)currentPos.X + spriteDim.Width, (int)currentPos.Y + spriteDim.Height, 'P');
+
+            bool sameRow = currentLevel.IsInSameRow((int)currentPos.Y + (spriteDim.Height - 1),
+                (int)currentPos.Y + (spriteDim.Height - 1) + 1);
+
+            return onFloor || (onPlatform && !sameRow);
         }
 
     }

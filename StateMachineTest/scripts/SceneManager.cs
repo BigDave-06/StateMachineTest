@@ -21,12 +21,17 @@ namespace StateMachineTest.scripts
         private PlayGame play;
         private GameOver gameover;
         private HUD hud;
+        private Audio audio;
+        private ContentManager contentManager;
 
-        public SceneManager(Vector2 screenDimensions)
+        public SceneManager(Vector2 screenDimensions, ContentManager cm)
         {
+            contentManager = cm;
+            audio = new Audio(contentManager);
+            
             e_scene = E_Gamestates.menu;  //constructs these objects to be called on
-            play = new PlayGame();
-            gameover = new GameOver();
+            play = new PlayGame(audio);
+            gameover = new GameOver(audio);
             hud = new HUD();
         }
 
@@ -83,11 +88,11 @@ namespace StateMachineTest.scripts
             e_scene = state;
         }
 
-        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
+        public void LoadContent(GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
-            play.LoadContent(cm, graphics, graphicsDevice);                 //loads content from the content manager, such as my font
-            hud.LoadContent(cm);
-            menu = new Menu(new Vector2(graphics.PreferredBackBufferWidth, graphics.PreferredBackBufferHeight));
+            play.LoadContent(contentManager, graphics, graphicsDevice);                 //loads content from the content manager, such as my font
+            hud.LoadContent(contentManager);
+            menu = new Menu(new Vector2(graphics.PreferredBackBufferWidth, graphics.PreferredBackBufferHeight), audio);
         }
 
     }

@@ -10,8 +10,8 @@ namespace StateMachineTest.scripts
         private int initLives;
         private int score;
 
-        public Player(Vector2 position, int lives, Level level, Rectangle rect, float speed) 
-            : base(position, level, rect, speed)        //constructor initialises variables
+        public Player(Vector2 position, int lives, Level level, Rectangle rect, float speed, Audio audio) 
+            : base(position, level, rect, speed, audio)        //constructor initialises variables
         {
             currentLives = lives;
             initLives = currentLives;

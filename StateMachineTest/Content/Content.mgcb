@@ -52,6 +52,34 @@
 /processorParam:Version=3.8.5.1
 /build:chara6.png
 
+#begin error3.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:error3.ogg
+
+#begin Farm Frolics.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Farm Frolics.ogg
+
+#begin footstep_concrete_003.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:footstep_concrete_003.ogg
+
+#begin footstep08.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:footstep08.ogg
+
 #begin hplat1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -78,6 +106,20 @@
 /processorParam:Version=3.8.5.1
 /build:hud_heartFull.png
 
+#begin jump1.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:jump1.ogg
+
+#begin Mission Plausible.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Mission Plausible.ogg
+
 #begin MojanglesFont.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
@@ -98,6 +140,13 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:orc2.png
+
+#begin Sad Descent.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sad Descent.ogg
 
 #begin tree31.png
 /importer:TextureImporter

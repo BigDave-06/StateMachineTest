@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.IO;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Media;
 
 namespace StateMachineTest.scripts
 {
@@ -18,31 +19,43 @@ namespace StateMachineTest.scripts
         private Texture2D background2;
         private Texture2D foreground;
         private Vector2 currentPosition;
+        private Audio audio;
+        private bool isPlaying;
 
-        public PlayGame ()
+        public PlayGame (Audio audio)
         {
             level = new Level();        
 
             jumpIsPressed = false;
 
-            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (52 * 3, 72 * 4, 52, 72), 2f); //player start pos, lives,
+            player = new Player(new Vector2(170, 350), 3, level, new Rectangle (52 * 3, 72 * 4, 52, 72), 2f, audio); //player start pos, lives,
                                                                                                       //current level, sprite/collision box, and speed
 
             //System.Console.WriteLine("Player position = " + player.GetCurrentPos()); //prints location+lives
             System.Console.WriteLine("Player lives left = " + player.GetLives());
 
-            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(52 * 9, 72 * 4, 52, 72), 1); //enemy start pos, etc
+            enemy = new Enemy(new Vector2(170, 150), level, new Rectangle(52 * 9, 72 * 4, 52, 72), 1, audio); //enemy start pos, etc
 
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
             currentPosition = Vector2.Zero;
 
+            this.audio = audio;
+            isPlaying = false;
+
         }
 
         public E_Gamestates Update(Game1 game, double delta, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice) //Input checks for scene logic, and movement methods
         {
+            if (isPlaying == false)
+            {
+                audio.PlaySong(1, true);
+                isPlaying = true;
+            }
+
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
+                ResetGame(graphicsDevice);
                 return E_Gamestates.menu;
             }
 
@@ -61,6 +74,7 @@ namespace StateMachineTest.scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.Q))
             {
+                ResetGame(graphicsDevice);
                 return E_Gamestates.gameover;
             }
 
@@ -86,7 +100,7 @@ namespace StateMachineTest.scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.A) || (Keyboard.GetState().IsKeyDown(Keys.Left)))
             {
-                player.Left();
+                player.Left(0, 0.25f);
 
                 if (player.GetCanScroll())
                 {
@@ -100,7 +114,7 @@ namespace StateMachineTest.scripts
             }
             else if (Keyboard.GetState().IsKeyDown(Keys.D) || (Keyboard.GetState().IsKeyDown(Keys.Right)))
             {
-                player.Right();
+                player.Right(0, 0.25f);
 
                 if (player.GetCanScroll())
                 {
@@ -134,6 +148,8 @@ namespace StateMachineTest.scripts
 
             if (enemy.CollidesWith(player) || player.CollidesWith(enemy)) //if enemy collides with player, reduce lives and reset positions
             {
+                audio.PlaySFX(0.5f, 3);
+
                 player.ReduceLives();
                 System.Console.WriteLine("Player lives left = " + player.GetLives());
                 player.ResetPos();
@@ -142,14 +158,7 @@ namespace StateMachineTest.scripts
 
             if (player.GetLives() == 0) //if player has 0 lives, reset level, render gameover screen
             {
-                player.ResetPos();
-                player.ResetLives();
-                enemy.ResetPos();
-                level.ResetLevels();
-
-                renderTarget.Dispose();
-                renderTarget = new RenderTarget2D(graphicsDevice,
-                    (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
+                ResetGame(graphicsDevice);
 
                 System.Console.WriteLine("The player is Dead");
 
@@ -269,6 +278,33 @@ namespace StateMachineTest.scripts
             spriteBatch.End();
 
             graphics.SetRenderTarget(null);             //a
+        }
+
+        private void StopMusic()
+        {
+            isPlaying = false;
+
+            if (MediaPlayer.State == MediaState.Playing)
+            {
+                MediaPlayer.Stop();
+            }
+        }
+
+        private void ResetGame(GraphicsDevice graphicsDevice)
+        {
+            player.ResetPos();
+            player.ResetLives();
+            enemy.ResetPos();
+            level.ResetLevels();
+
+            currentPosition = Vector2.Zero;
+            jumpIsPressed = false;
+
+            renderTarget.Dispose();
+            renderTarget = new RenderTarget2D(graphicsDevice,
+                (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
+
+            StopMusic();
         }
 
     }

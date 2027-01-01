@@ -9,7 +9,8 @@ namespace StateMachineTest.scripts
 
 
 
-        public Enemy(Vector2 position, Level level, Rectangle rect, float speed) : base(position, level, rect, speed)
+        public Enemy(Vector2 position, Level level, Rectangle rect, float speed, Audio audio) 
+            : base(position, level, rect, speed, audio)
         {
             
         }
@@ -20,12 +21,12 @@ namespace StateMachineTest.scripts
 
             if (playerPos.X > currentPos.X)
             {
-                Right();
+                Right(1, 0.1f);
                 SetAnimState(AnimStates.Right);
             }
             else if (playerPos.X < currentPos.X)
             {
-                Left();
+                Left(1, 0.1f);
                 SetAnimState(AnimStates.Left);
             }
 
