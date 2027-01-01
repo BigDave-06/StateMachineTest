@@ -28,7 +28,8 @@ namespace StateMachineTest.scripts
         private int animFrameIndex;
         private double currentFrameTime;
         private double frameTimeLimit;
-        private AnimStates currentAnimState;  
+        private AnimStates currentAnimState;
+        private bool canScroll;
 
         public Creature(Vector2 position, Level level, Rectangle rect, float speed) 
         {
@@ -44,6 +45,7 @@ namespace StateMachineTest.scripts
             currentFrameTime = 0.0f;
             frameTimeLimit = 0.05f;
             currentAnimState = AnimStates.Idle;
+            canScroll = false;
         }
 
         public virtual void Up(int speed)
@@ -101,11 +103,12 @@ namespace StateMachineTest.scripts
 
             if (currentLevel.IsTile(left, top, 'W') || currentLevel.IsTile(left, bottom, 'W'))
             {
-
+                canScroll = false;
             }
             else
             {
                 currentPos = newPos;
+                canScroll = true;
             }
         }
 
@@ -119,11 +122,12 @@ namespace StateMachineTest.scripts
 
             if (currentLevel.IsTile(right, top, 'W') || currentLevel.IsTile(right, bottom, 'W'))
             {
-
+                canScroll = false;
             }
             else
             {
                 currentPos = newPos;
+                canScroll = true;
             }
         }
 
@@ -259,6 +263,16 @@ namespace StateMachineTest.scripts
                     animFrameIndex = 0;
                 }
             }
+        }
+
+        public float GetSpeed()
+        {
+            return moveSpeed;
+        }
+
+        public bool GetCanScroll()
+        {
+            return canScroll;
         }
 
     }

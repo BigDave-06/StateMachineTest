@@ -14,6 +14,10 @@ namespace StateMachineTest.scripts
         private Level level;
         private bool jumpIsPressed;
         private RenderTarget2D renderTarget;
+        private Texture2D background;
+        private Texture2D background2;
+        private Texture2D foreground;
+        private Vector2 currentPosition;
 
         public PlayGame ()
         {
@@ -31,9 +35,11 @@ namespace StateMachineTest.scripts
 
             //System.Console.WriteLine("Enemy position = " + enemy.GetCurrentPos());
 
+            currentPosition = Vector2.Zero;
+
         }
 
-        public E_Gamestates Update(Game1 game, double delta, GraphicsDevice graphicsDevice) //Input checks for scene logic, and movement methods
+        public E_Gamestates Update(Game1 game, double delta, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice) //Input checks for scene logic, and movement methods
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
@@ -81,11 +87,30 @@ namespace StateMachineTest.scripts
             if (Keyboard.GetState().IsKeyDown(Keys.A) || (Keyboard.GetState().IsKeyDown(Keys.Left)))
             {
                 player.Left();
+
+                if (player.GetCanScroll())
+                {
+                    if (player.GetCurrentPos().X < GetLevelWH().X - graphics.PreferredBackBufferWidth / 2
+                        && player.GetCurrentPos().X > graphics.PreferredBackBufferWidth / 2)
+                    {
+                        currentPosition.X += player.GetSpeed();
+                    }
+                }
                 player.SetAnimState(Creature.AnimStates.Left);
             }
             else if (Keyboard.GetState().IsKeyDown(Keys.D) || (Keyboard.GetState().IsKeyDown(Keys.Right)))
             {
                 player.Right();
+
+                if (player.GetCanScroll())
+                {
+                    if (player.GetCurrentPos().X < GetLevelWH().X - graphics.PreferredBackBufferWidth / 2
+                        && player.GetCurrentPos().X > graphics.PreferredBackBufferWidth / 2)
+                    {
+                        currentPosition.X -= player.GetSpeed();
+                    }
+                }
+
                 player.SetAnimState(Creature.AnimStates.Right);
             }
 
@@ -195,6 +220,10 @@ namespace StateMachineTest.scripts
 
             renderTarget = new RenderTarget2D(graphicsDevice,
                 (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
+
+            background = cm.Load<Texture2D>("backgroundCastlesbig");
+            background2 = cm.Load<Texture2D>("castle_grey");
+            foreground = cm.Load<Texture2D>("tree31");
         }
 
         public Vector2 GetLevelWH()
@@ -215,9 +244,27 @@ namespace StateMachineTest.scripts
 
             spriteBatch.Begin();
 
+            for (int i = 0; i < 2; i++)
+            {
+                spriteBatch.Draw(background, new Vector2(background.Width * i + currentPosition.X * 0.1f,
+                    0), Color.White);
+            }
+
+            for (int i = 0; i < 11;i++)
+            {
+                spriteBatch.Draw(background2, new Vector2(1000 * i + currentPosition.X * 0.25f, 
+                    GetLevelWH().Y - background2.Height - 128), Color.White);
+            }
+
             level.Draw(spriteBatch);                                //draws player/enemy/level sprites
             player.Draw(spriteBatch);
             enemy.Draw(spriteBatch);
+
+            for (int i = 0; i < 10; i++)
+            {
+                spriteBatch.Draw(foreground, new Vector2(500 * i + currentPosition.X * 1.25f, 
+                    GetLevelWH().Y - foreground.Height), Color.White);
+            }
 
             spriteBatch.End();
 

@@ -45,7 +45,7 @@ namespace StateMachineTest
 
             // TODO: Add your update logic here
 
-            _sceneManager.Update(this, gameTime, GraphicsDevice);       //advances gametime every tick
+            _sceneManager.Update(this, gameTime, _graphics, GraphicsDevice);       //advances gametime every tick
 
             base.Update(gameTime);
         }

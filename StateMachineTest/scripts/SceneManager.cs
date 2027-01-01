@@ -30,7 +30,7 @@ namespace StateMachineTest.scripts
             hud = new HUD();
         }
 
-        public void Update(Game1 game, GameTime time, GraphicsDevice graphicsDevice)
+        public void Update(Game1 game, GameTime time, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
             double deltatime = time.ElapsedGameTime.TotalSeconds;
 
@@ -43,7 +43,7 @@ namespace StateMachineTest.scripts
                     hud.SetMessage("This is the Menu screen, Welcome");
                     break;
                 case E_Gamestates.play:
-                    SwitchState(play.Update(game, deltatime, graphicsDevice));              //tutorial-6, adds text to each scene
+                    SwitchState(play.Update(game, deltatime, graphics, graphicsDevice));              //tutorial-6, adds text to each scene
                     break;
                 case E_Gamestates.gameover:
                     SwitchState(gameover.Update(deltatime));
