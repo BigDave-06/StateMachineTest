@@ -13,6 +13,7 @@ namespace StateMachineTest.scripts
         private Player player;
         private Level level;
         private bool jumpIsPressed;
+        private RenderTarget2D renderTarget;
 
         public PlayGame ()
         {
@@ -32,7 +33,7 @@ namespace StateMachineTest.scripts
 
         }
 
-        public E_Gamestates Update(Game1 game, double delta) //Input checks for scene logic, and movement methods
+        public E_Gamestates Update(Game1 game, double delta, GraphicsDevice graphicsDevice) //Input checks for scene logic, and movement methods
         {
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
@@ -121,6 +122,10 @@ namespace StateMachineTest.scripts
                 enemy.ResetPos();
                 level.ResetLevels();
 
+                renderTarget.Dispose();
+                renderTarget = new RenderTarget2D(graphicsDevice,
+                    (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
+
                 System.Console.WriteLine("The player is Dead");
 
                 return E_Gamestates.gameover;
@@ -129,37 +134,70 @@ namespace StateMachineTest.scripts
             return E_Gamestates.play;
         }
 
-        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch, HUD gameHUD)
+        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch, HUD gameHUD, GraphicsDeviceManager graphicsManager)
         {
+            DrawRenderTarget(spriteBatch, graphics);
+            
             graphics.Clear(Color.Aquamarine); //background colour
 
-            level.Draw(spriteBatch);                                //draws player/enemy sprites
-            player.Draw(spriteBatch);
-            enemy.Draw(spriteBatch);
+            spriteBatch.Begin();
+
+            int rectX = (int)player.GetCurrentPos().X - graphicsManager.PreferredBackBufferWidth / 2;
+
+            if (rectX > (int)GetLevelWH().X - graphicsManager.PreferredBackBufferWidth)
+            {
+                rectX = (int)GetLevelWH().X - graphicsManager.PreferredBackBufferWidth;
+            }
+
+            else if (rectX < 0)
+            {
+                rectX = 0;
+            }
+
+            int rectY = (int)player.GetCurrentPos().Y - graphicsManager.PreferredBackBufferHeight / 2;
+
+            if (rectY > (int)GetLevelWH().Y - graphicsManager.PreferredBackBufferHeight)
+            {
+                rectY = (int)GetLevelWH().Y - graphicsManager.PreferredBackBufferHeight;
+            }
+
+            else if (rectY < 0)
+            {
+                rectY = 0;
+            }
+
+            spriteBatch.Draw(renderTarget, Vector2.Zero, new Rectangle(rectX, rectY,
+                graphicsManager.PreferredBackBufferWidth, graphicsManager.PreferredBackBufferHeight), 
+                Color.White);
 
             gameHUD.SetMessage("Level: " + GetLevelNumber());
-            gameHUD.DrawString(spriteBatch, new Vector2((GetScreenWH().X / 2) - 100, 0), Color.Blue);
+            gameHUD.DrawString(spriteBatch, new Vector2((graphicsManager.PreferredBackBufferWidth / 2) - 100, 0), Color.Blue);
 
             gameHUD.SetMessage("Lives: ");
             gameHUD.DrawString(spriteBatch, new Vector2(20, 10), Color.Blue);
             gameHUD.DrawLives(spriteBatch, new Vector2(0,20), player.GetLives());
 
             gameHUD.SetMessage("Score: " + player.GetScore());
-            gameHUD.DrawString(spriteBatch, new Vector2(GetScreenWH().X - 300, 0), Color.Blue);
+            gameHUD.DrawString(spriteBatch, new Vector2(graphicsManager.PreferredBackBufferWidth - 300, 0), Color.Blue);
+
+            spriteBatch.End();
         }
 
-        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
+        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
             player.LoadContent(cm, "Chara6");       //loads respective sprites
             enemy.LoadContent(cm, "Orc2");
             level.LoadContent(cm, "Wall1", "hplat1");
 
-            graphics.PreferredBackBufferWidth = (int)level.GetLevelSize().X;        //renders correct screen size
-            graphics.PreferredBackBufferHeight = (int)level.GetLevelSize().Y;
+            graphics.PreferredBackBufferWidth = 1024;        //renders correct screen size
+            graphics.PreferredBackBufferHeight = 768;
             graphics.ApplyChanges();
+
+            renderTarget = new RenderTarget2D(graphicsDevice,
+                (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
         }
 
-        public Vector2 GetScreenWH()
+        public Vector2 GetLevelWH()
         {
             return level.GetLevelSize();        //gets width/height of level
         }
@@ -169,5 +207,22 @@ namespace StateMachineTest.scripts
             return level.GetLevelNum();         //returns current level number
         }
             
+        private void DrawRenderTarget(SpriteBatch spriteBatch, GraphicsDevice graphics)
+        {
+            graphics.SetRenderTarget(renderTarget);
+
+            graphics.Clear(Color.Aquamarine);
+
+            spriteBatch.Begin();
+
+            level.Draw(spriteBatch);                                //draws player/enemy/level sprites
+            player.Draw(spriteBatch);
+            enemy.Draw(spriteBatch);
+
+            spriteBatch.End();
+
+            graphics.SetRenderTarget(null);
+        }
+
     }
 }

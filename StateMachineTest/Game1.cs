@@ -33,7 +33,7 @@ namespace StateMachineTest
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);        
 
-            _sceneManager.LoadContent(Content, _graphics);          //loads the graphics device and sprite variables for rendering
+            _sceneManager.LoadContent(Content, _graphics, GraphicsDevice);          //loads the graphics device and sprite variables for rendering
 
             // TODO: use this.Content to load your game content here
         }
@@ -45,7 +45,7 @@ namespace StateMachineTest
 
             // TODO: Add your update logic here
 
-            _sceneManager.Update(this, gameTime);       //advances gametime every tick
+            _sceneManager.Update(this, gameTime, GraphicsDevice);       //advances gametime every tick
 
             base.Update(gameTime);
         }
@@ -56,7 +56,7 @@ namespace StateMachineTest
 
             // TODO: Add your drawing code here
 
-            _sceneManager.Draw(GraphicsDevice, _spriteBatch);       //renders sprites, and graphics device variables
+            _sceneManager.Draw(GraphicsDevice, _spriteBatch, _graphics);       //renders sprites, and graphics device variables
 
             base.Draw(gameTime);
         }

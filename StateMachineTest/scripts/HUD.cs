@@ -22,9 +22,10 @@ namespace StateMachineTest.scripts
             screenText = text;
         }
 
-        public void DrawString(SpriteBatch spriteBatch, Vector2 position, Color colour)
+        public void DrawString(SpriteBatch spriteBatch, Vector2 position, Color colour, float scale = 1f)
         {
-            spriteBatch.DrawString(font, screenText, position, colour);
+            spriteBatch.DrawString(font, screenText, position, colour, 
+                0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
         }
 
         public void DrawLives(SpriteBatch spriteBatch, Vector2 position, int lives)

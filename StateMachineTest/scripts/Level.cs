@@ -62,7 +62,9 @@ namespace StateMachineTest.scripts
 
         public void BuildNewLevel()
         {
-            levelContents = File.ReadAllLines(@"..\levels\level" + levelNum + ".txt");          //loads custom level .txt file, then reads said array
+            levelContents = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory,         //loads custom level .txt file, then reads said array
+                "Content", "Levels", "Level" + levelNum + ".txt"));    
+                
             foreach (var line in levelContents)
             {
                 Console.WriteLine(line);

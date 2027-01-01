@@ -30,7 +30,7 @@ namespace StateMachineTest.scripts
             hud = new HUD();
         }
 
-        public void Update(Game1 game, GameTime time)
+        public void Update(Game1 game, GameTime time, GraphicsDevice graphicsDevice)
         {
             double deltatime = time.ElapsedGameTime.TotalSeconds;
 
@@ -43,7 +43,7 @@ namespace StateMachineTest.scripts
                     hud.SetMessage("This is the Menu screen, Welcome");
                     break;
                 case E_Gamestates.play:
-                    SwitchState(play.Update(game, deltatime));              //tutorial-6, adds text to each scene
+                    SwitchState(play.Update(game, deltatime, graphicsDevice));              //tutorial-6, adds text to each scene
                     break;
                 case E_Gamestates.gameover:
                     SwitchState(gameover.Update(deltatime));
@@ -52,28 +52,30 @@ namespace StateMachineTest.scripts
             }
         }
 
-        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch) //used to set the clear colour
+        public void Draw(GraphicsDevice graphics, SpriteBatch spriteBatch, GraphicsDeviceManager graphicsManager) //used to set the clear colour
         {
-            spriteBatch.Begin();
 
             switch (e_scene) //switch statement attached to state enum
             {
                 //each scene update function returns an enum value, as well as drawing the font in eache respective scene
 
                 case E_Gamestates.menu:
+                    spriteBatch.Begin();
                     menu.Draw(graphics);
-                    hud.DrawString(spriteBatch, new Vector2((play.GetScreenWH().X / 3) - 256, 0), Color.Purple);
+                    hud.DrawString(spriteBatch, new Vector2((graphicsManager.PreferredBackBufferWidth / 3) - 256, 0), Color.Purple, 0.5f);
+                    spriteBatch.End();
                     break;
                 case E_Gamestates.play:
-                    play.Draw(graphics, spriteBatch, hud);
+                    play.Draw(graphics, spriteBatch, hud, graphicsManager);
                     break;
                 case E_Gamestates.gameover:
+                    spriteBatch.Begin();
                     gameover.Draw(graphics);
-                    hud.DrawString(spriteBatch, new Vector2((play.GetScreenWH().X / 3) - 384, 0), Color.White);
+                    hud.DrawString(spriteBatch, new Vector2((graphicsManager.PreferredBackBufferWidth / 3) - 256, 0), Color.White, 0.5f);
+                    spriteBatch.End();
                     break;
             }
 
-            spriteBatch.End();
         }
 
         private void SwitchState(E_Gamestates state) //method for reading the games current state
@@ -81,11 +83,11 @@ namespace StateMachineTest.scripts
             e_scene = state;
         }
 
-        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics)
+        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
-            play.LoadContent(cm, graphics);                 //loads content from the content manager, such as my font
+            play.LoadContent(cm, graphics, graphicsDevice);                 //loads content from the content manager, such as my font
             hud.LoadContent(cm);
-            menu = new Menu(play.GetScreenWH());
+            menu = new Menu(new Vector2(graphics.PreferredBackBufferWidth, graphics.PreferredBackBufferHeight));
         }
 
     }
